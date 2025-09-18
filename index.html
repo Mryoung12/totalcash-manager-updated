@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>App Login</title>
+
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login to TotalCash</title>
+
+ 
+
+
+  <!-- Open Graph Meta Tags (for WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:title" content="Login to TotalCash" />
+  <meta property="og:description" content="Secure Login to access your TotalCash Bank dashboard." />
+  <meta property="og:image" content="https://i.imgur.com/mTIX9OP.png" />
+  <meta property="og:url" content="https://yourdomain.com/login.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TotalCash" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Optional: Twitter Card support -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Login to TotalCash" />
+  <meta name="twitter:description" content="Secure Login to access your TotalCash Bank dashboard." />
+  <meta name="twitter:image" content="https://i.imgur.com/mTIX9OP.png" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+
+</head>
+
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --accent1: #673fef;
+      --accent2: #de499c;
+      --white  : #ffffff;
+      --gray-light: #e5e7eb;
+    }
+
+    * {box-sizing:border-box;margin:0;padding:0;}
+
+    body{
+      font-family:'Poppins',Arial,sans-serif;
+      min-height:100vh;
+      background:url("backbank.jpg") center/cover no-repeat fixed;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      animation:bodyFade 1.2s ease both;
+    }
+
+    .login-card{
+      width:360px;
+      padding:3rem 2.5rem;
+      background:rgba(103,63,239,0.15);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:1.25rem;
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:1.8rem;
+      animation:cardPop .8s .3s cubic-bezier(.35,1.6,.45,.8) backwards;
+    }
+
+    .login-card img{
+      width:68px;
+      padding:8px;
+      background:rgba(177, 175, 175, 0.35);
+      border-radius:30%;
+      filter:brightness(1.35) contrast(1.15) drop-shadow(0 4px 8px rgba(0,0,0,.25));
+    }
+
+    .login-card h2{
+      font-size:1.8rem;
+      font-weight:800;
+      color:#fff;
+      text-transform:uppercase;
+    }
+
+    .input-wrap{width:100%;margin-bottom:1.5rem;}
+
+    .login-input{
+      width:100%;
+      padding:16px 18px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      border:none;
+      border-radius:.6rem;
+      font-size:.95rem;
+      outline:none;
+      box-shadow:inset 0 0 0 2px transparent;
+      transition:box-shadow .3s ease,background .3s ease;
+    }
+
+    .login-input::placeholder{
+      color:#e0e0e0;
+      font-style:italic;
+      transition:opacity .3s;
+    }
+
+    .login-input:focus::placeholder{opacity:.4;}
+
+    .login-input:focus{
+      background:rgba(255,255,255,0.25);
+      box-shadow:inset 0 0 0 2px var(--accent1);
+    }
+
+    .btn-login{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:.6rem;
+      font-size:1rem;
+      font-weight:600;
+      color:var(--white);
+      /* background:linear-gradient(135deg,var(--accent1),var(--accent2)); */
+      background-color: #ca5817;
+      cursor:pointer;
+      transition:transform .25s ease,box-shadow .25s ease;
+      box-shadow:0 8px 15px rgba(0,0,0,.25);
+    }
+
+    .btn-login:hover{
+      transform:translateY(-3px);
+      box-shadow:0 15px 25px rgba(0,0,0,.35);
+    }
+
+    .btn-login:active{
+      transform:translateY(0);
+      box-shadow:0 6px 12px rgba(0,0,0,.3);
+    }
+
+    @keyframes bodyFade{from{opacity:0}to{opacity:1}}
+    @keyframes cardPop{
+      0%{opacity:0;transform:scale(.7) translateY(-40px)}
+      100%{opacity:1;transform:scale(1) translateY(0)}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-card">
+    <img src="totalcash.png" alt="Brand Logo"/>
+    <h2>Login</h2>
+
+    <form id="loginForm" autocomplete="off" spellcheck="false">
+      <div class="input-wrap">
+        <input class="login-input" type="text" id="username" placeholder="Enter your username" required/>
+      </div>
+      <div class="input-wrap">
+        <input class="login-input" type="password" id="password" placeholder="Enter your password" required/>
+      </div>
+      <button type="button" class="btn-login" id="loginButton">Login</button>
+    </form>
+  </div>
+
+  <script>
+    const pop = msg => alert(msg);
+
+    document.getElementById("loginButton").addEventListener("click",()=>{
+      const user=document.getElementById("username").value.trim();
+      const pass=document.getElementById("password").value.trim();
+
+      if(!user||!pass){
+        pop("Fill both fields, champ.");
+        return;
+      }
+
+      if(user==="Davis"&&pass==="Davis101"){
+        pop("Welcome back, Brent Davis!");    
+        window.location.href="Responsive Admin Dashboard V.1.1.html";
+      }else{
+        pop("Invalid username or password.");
+        document.getElementById("password").value="";
+      }
+    });
+  </script>
+</body>
+</html>

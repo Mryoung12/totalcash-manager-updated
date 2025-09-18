@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://kit.fontawesome.com/3acc343030.js" crossorigin="anonymous"></script>
+  <title>Bypass Token</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: url("backbank.jpg") no-repeat center center/cover;
+    }
+
+    .modal {
+      background: rgba(255,255,255,0.06);
+      width: 450px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 6px;
+      position: relative;
+      padding: 30px;
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .modal input[type="text"],
+    .modal input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+
+    .generate-token {
+      font-size: 13px;
+      color: #ec3823;
+      font-weight: 700;
+      text-transform: capitalize;
+      margin-bottom: 20px;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      background: #00cfff;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .btn:hover {
+      background: #00b8e6;
+    }
+
+    .auth-link {
+      font-size: 13px;
+      color: #00a2ff;
+      text-decoration: none;
+    }
+
+    .auth-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Close button */
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #007bff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="modal" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+    <span class="close" title="Close">&times;</span>
+    <h2 id="modalTitle">Enter your bypass token</h2>
+    <p id="modalDesc">
+      Bypass token has been sent to your Gmail.
+      <i class="fa-solid fa-envelope"></i>
+      <span style="text-decoration: underline; font-family: monospace;">fourwheelinfool1@gmail.com</span>,
+      please enter the token here.
+    </p>
+
+    <!-- form lets Enter key submit -->
+    <form id="tokenForm" novalidate>
+      <input
+        id="tokenInput"
+        name="token"
+        type="tel"
+        inputmode="numeric"
+        pattern="[0-9]{6}"
+        placeholder="Bypass token (6 digits)"
+        autocomplete="one-time-code"
+        maxlength="6"
+        required
+      />
+      <div>
+        <span class="generate-token" id="generateTokenBtn">Don’t have token?</span>
+      </div>
+      <button type="submit" class="btn" id="processBtn">Proceed...</button>
+    </form>
+  </div>
+
+  <script>
+    (function() {
+      const CLOSE_BTN = document.querySelector(".close");
+      const MODAL = document.querySelector(".modal");
+      const GENERATE_BTN = document.getElementById("generateTokenBtn");
+      const TOKEN_INPUT = document.getElementById("tokenInput");
+      const TOKEN_FORM = document.getElementById("tokenForm");
+      const CORRECT_TOKEN = "258438"; // expected token
+      const NEXT_PAGE = "secondPayment.html";
+
+      // Close modal
+      CLOSE_BTN.addEventListener("click", () => {
+        MODAL.style.display = "none";
+      });
+
+      // Simulated generate token action
+      GENERATE_BTN.addEventListener("click", () => {
+        alert("A new token will be generated and sent to your Email address.");
+      });
+
+      // Form submit handler - validates token then redirects
+      TOKEN_FORM.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const userToken = (TOKEN_INPUT.value || "").trim();
+
+        if (userToken.length === 0) {
+          alert("Please enter the bypass token.");
+          TOKEN_INPUT.focus();
+          return;
+        }
+
+        // Basic numeric check; you can adjust pattern if token format changes
+        if (!/^\d{6}$/.test(userToken)) {
+          alert("Token must be a 6-digit number. Please check and try again.");
+          TOKEN_INPUT.focus();
+          return;
+        }
+
+        if (userToken === CORRECT_TOKEN) {
+          // token correct -> proceed to next page
+          window.location.href = NEXT_PAGE;
+        } else {
+          // wrong token -> alert user and don't navigate
+          alert("Incorrect token. Please check your email and try again.");
+          TOKEN_INPUT.focus();
+        }
+      });
+
+      // Optional: allow pressing Escape to close modal
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") {
+          MODAL.style.display = "none";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
