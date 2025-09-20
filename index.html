@@ -3,15 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>App Login</title>
-
-  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Login to TotalCash</title>
-
- 
-
 
   <!-- Open Graph Meta Tags (for WhatsApp, Facebook, LinkedIn) -->
   <meta property="og:title" content="Login to TotalCash" />
@@ -29,12 +21,6 @@
   <meta name="twitter:image" content="https://i.imgur.com/mTIX9OP.png" />
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
-</head>
-
-</head>
-
-
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 
   <style>
@@ -123,10 +109,9 @@
       font-size:1rem;
       font-weight:600;
       color:var(--white);
-      /* background:linear-gradient(135deg,var(--accent1),var(--accent2)); */
       background-color: #ca5817;
       cursor:pointer;
-      transition:transform .25s ease,box-shadow .25s ease;
+      transition:transform .25s ease,box-shadow .25s ease,opacity .2s ease;
       box-shadow:0 8px 15px rgba(0,0,0,.25);
     }
 
@@ -140,16 +125,32 @@
       box-shadow:0 6px 12px rgba(0,0,0,.3);
     }
 
+    /* Visual style when blocked (optional subtle hint) */
+    .btn-login.blocked {
+      /* Keep visually similar but show subtle disabled hint */
+      opacity: 0.95;
+      filter: none;
+    }
+
     @keyframes bodyFade{from{opacity:0}to{opacity:1}}
     @keyframes cardPop{
       0%{opacity:0;transform:scale(.7) translateY(-40px)}
       100%{opacity:1;transform:scale(1) translateY(0)}
     }
+
+    /* small helper for screen-reader only text if needed */
+    .sr-only {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+    }
   </style>
 </head>
 
 <body>
-  <div class="login-card">
+  <div class="login-card" aria-hidden="false">
     <img src="totalcash.png" alt="Brand Logo"/>
     <h2>Login</h2>
 
@@ -160,30 +161,83 @@
       <div class="input-wrap">
         <input class="login-input" type="password" id="password" placeholder="Enter your password" required/>
       </div>
-      <button type="button" class="btn-login" id="loginButton">Login</button>
+      <button type="button" class="btn-login" id="loginButton" aria-disabled="true">Login</button>
     </form>
   </div>
 
   <script>
+    // small helper to show simple alerts (keeps your existing pop() behavior)
     const pop = msg => alert(msg);
 
-    document.getElementById("loginButton").addEventListener("click",()=>{
-      const user=document.getElementById("username").value.trim();
-      const pass=document.getElementById("password").value.trim();
+    // get references to important elements
+    const loginButton = document.getElementById("loginButton");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
 
-      if(!user||!pass){
+    // --- Button block state helpers --- //
+    // Use setButtonBlocked(true) to prevent clicks; false to allow again.
+    function setButtonBlocked(flag = true) {
+      if (flag) {
+        loginButton.classList.add('blocked');         // visual class
+        loginButton.setAttribute('aria-disabled', 'true');
+        loginButton.dataset.blocked = '1';            // internal flag
+        // Prevent pointer events so mouse/touch won't trigger it
+        loginButton.style.pointerEvents = 'none';
+        loginButton.style.cursor = 'not-allowed';
+        // Keep button appearance similar: subtle opacity change
+        loginButton.style.opacity = '0.95';
+      } else {
+        loginButton.classList.remove('blocked');
+        loginButton.removeAttribute('aria-disabled');
+        delete loginButton.dataset.blocked;
+        loginButton.style.pointerEvents = '';
+        loginButton.style.cursor = '';
+        loginButton.style.opacity = '';
+      }
+    }
+
+    // Start with button blocked (change to false if you want it clickable by default)
+    setButtonBlocked(true);
+
+    // Replace original login handler with one that respects the blocked flag.
+    loginButton.addEventListener("click", (ev) => {
+      // If blocked, ignore (pointer-events:none will normally stop clicks,
+      // but this guard ensures keyboard/JS-triggered clicks are also blocked).
+      if (loginButton.dataset.blocked === '1') {
+        // Optional feedback when user attempts to click via keyboard or JS:
+        pop("This action is temporarily disabled.");
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        return;
+      }
+
+      // --- original login logic below ---
+      const user = usernameInput.value.trim();
+      const pass = passwordInput.value.trim();
+
+      if (!user || !pass) {
         pop("Fill both fields, champ.");
         return;
       }
 
-      if(user==="Davis"&&pass==="Davis101"){
-        pop("Welcome back, Brent Davis!");    
-        window.location.href="Responsive Admin Dashboard V.1.1.html";
-      }else{
+      if (user === "Davis" && pass === "Davis101") {
+        pop("Welcome back, Brent Davis!");
+        window.location.href = "Responsive Admin Dashboard V.1.1.html";
+      } else {
         pop("Invalid username or password.");
-        document.getElementById("password").value="";
+        passwordInput.value = "";
       }
     });
+
+    // OPTIONAL: expose a global toggle for testing from the console:
+    // call window.toggleLoginBlocked() to toggle
+    window.toggleLoginBlocked = function() {
+      setButtonBlocked(!(loginButton.dataset.blocked === '1'));
+      console.log('login button blocked:', loginButton.dataset.blocked === '1');
+    };
+
+    // OPTIONAL: automatically re-enable after N ms (uncomment if desired)
+    // setTimeout(() => setButtonBlocked(false), 10_000); // enable after 10 seconds
   </script>
 </body>
 </html>
